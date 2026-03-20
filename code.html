@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Akshay Shekhada | Full Stack Engineer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;600;800&amp;family=JetBrains+Mono:wght@400;700&amp;family=Orbitron:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --base-dark: #05070a;
+            --accent-cyan: #00f0ff;
+            --accent-green: #2ff801;
+            --accent-purple: #ad89ff;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Grid Overlay */
+        .bg-grid {
+            background-image: linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Aurora Background Animations */
+        @keyframes float-aurora {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -80px) scale(1.2); }
+            66% { transform: translate(-40px, 40px) scale(0.8); }
+        }
+
+        .aurora-orb {
+            filter: blur(100px);
+            opacity: 0.12;
+            animation: float-aurora 40s infinite ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--base-dark); }
+        ::-webkit-scrollbar-thumb { background: #1b2028; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+        /* Glassmorphism Refined */
+        .glass-panel {
+            background: rgba(15, 20, 26, 0.6);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+        }
+
+        /* Typography & Glow */
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+        .text-glow-green {
+            text-shadow: 0 0 10px rgba(47, 248, 1, 0.4);
+        }
+
+        /* Animations */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 240, 255, 0.2), transparent);
+            position: absolute;
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes breathe {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(0, 240, 255, 0.5); }
+        }
+        .btn-pulse {
+            animation: breathe 3s infinite ease-in-out;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        .hover-glitch:hover {
+            animation: glitch 0.2s cubic-bezier(.25,.46,.45,.94) both infinite;
+        }
+
+        @keyframes fiber-pulse {
+            0% { top: -10%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 110%; opacity: 0; }
+        }
+        .fiber-signal {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--accent-cyan), transparent);
+            animation: fiber-pulse 4s infinite linear;
+        }
+
+        /* Scroll Reveal Effect */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Corner Accents */
+        .corner-accent {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: rgba(0, 240, 255, 0.4);
+        }
+        .corner-tl { top: 4px; left: 4px; border-top-width: 1px; border-left-width: 1px; }
+        .corner-br { bottom: 4px; right: 4px; border-bottom-width: 1px; border-right-width: 1px; }
+
+        @keyframes code-drift {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100%); }
+        }
+        .code-stream {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            line-height: 1.5;
+            color: rgba(0, 240, 255, 0.05);
+            animation: code-drift 60s linear infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary-fixed": "#00eefc",
+                "surface-container-low": "#0f141a",
+                "secondary-fixed": "#2ff801",
+                "primary-dim": "#00deec",
+                "on-tertiary": "#290067",
+                "background": "#05070a",
+                "on-primary-fixed": "#003f43",
+                "on-tertiary-container": "#ffffff",
+                "on-secondary": "#0b5800",
+                "error-dim": "#d7383b",
+                "secondary": "#2ff801",
+                "on-primary-container": "#005359",
+                "on-surface-variant": "#a8abb3",
+                "primary": "#8ff5ff",
+                "on-tertiary-fixed": "#1f0052",
+                "on-background": "#f1f3fc",
+                "primary-container": "#00eefc",
+                "on-surface": "#f1f3fc",
+                "secondary-fixed-dim": "#2be800",
+                "surface-tint": "#8ff5ff",
+                "on-secondary-fixed-variant": "#0d6200",
+                "surface-container-highest": "#20262f",
+                "tertiary": "#ad89ff",
+                "surface-container": "#151a21",
+                "outline-variant": "#44484f",
+                "inverse-on-surface": "#51555d",
+                "surface-container-high": "#1b2028",
+                "primary-fixed-dim": "#00deec",
+                "surface-variant": "#20262f",
+                "surface-dim": "#05070a",
+                "tertiary-container": "#7a2dfe",
+                "on-primary": "#005d63",
+                "tertiary-fixed": "#bea1ff",
+                "surface-bright": "#262c36",
+                "secondary-dim": "#2be800",
+                "on-secondary-container": "#e7ffd9",
+                "inverse-surface": "#f8f9ff",
+                "tertiary-fixed-dim": "#b290ff",
+                "tertiary-dim": "#884cff",
+                "secondary-container": "#106e00",
+                "surface-container-lowest": "#000000",
+                "error": "#ff716c",
+                "on-tertiary-fixed-variant": "#4700a6",
+                "on-error-container": "#ffa8a3",
+                "on-secondary-fixed": "#064200",
+                "error-container": "#9f0519",
+                "surface": "#05070a",
+                "on-primary-fixed-variant": "#005e64",
+                "outline": "#72757d",
+                "on-error": "#490006",
+                "inverse-primary": "#006a71"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Manrope"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Background Elements -->
+<div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none bg-grid">
+<div class="aurora-orb absolute top-[-10%] left-[-10%] w-[800px] h-[800px] bg-primary rounded-full"></div>
+<div class="aurora-orb absolute top-[20%] right-[-5%] w-[600px] h-[600px] bg-tertiary rounded-full" style="animation-delay: -10s;"></div>
+<div class="aurora-orb absolute bottom-[-10%] left-[20%] w-[900px] h-[900px] bg-secondary rounded-full" style="animation-delay: -20s;"></div>
+<!-- Code Stream Overlay -->
+<div class="absolute inset-0 opacity-[0.4] mask-linear-gradient flex justify-around">
+<div class="code-stream">
+            &lt;script&gt;console.log("Initializing...");&lt;/script&gt;<br/>
+            const system = new CoreArchitecture();<br/>
+            deploy.status === "SUCCESS";<br/>
+            npm install laravel-devops-tools<br/>
+            SELECT * FROM commerce_pipelines;<br/>
+            git commit -m "Optimize kernel runtime"<br/>
+            &lt;?php namespace App\Services;&lt;?php<br/>
+            AWS.S3.upload({Bucket: 'cdn-prod'})
+        </div>
+<div class="code-stream" style="animation-delay: -30s;">
+            docker build -t cloud-infrastructure .<br/>
+            kubectl get pods --namespace=prod<br/>
+            redis-cli FLUSHALL // dangerous<br/>
+            php artisan migrate --force<br/>
+            terraform apply -auto-approve<br/>
+            while(true) { build(); deploy(); }<br/>
+            ssh admin@enterprise-server-01<br/>
+            log.info("System operational 100%")
+        </div>
+</div>
+</div>
+<!-- Navigation (Using Shared Component TopAppBar) -->
+<header class="fixed top-0 w-full z-[100] transition-all duration-500 bg-[#0f141a]/80 backdrop-blur-xl shadow-[0_20px_40px_-10px_rgba(0,240,255,0.08)]" id="main-nav">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-highest p-2 border border-primary/20">
+<span class="material-symbols-outlined text-[#00f0ff]" data-icon="terminal">terminal</span>
+</div>
+<span class="font-['Space_Grotesk'] font-bold tracking-tighter text-2xl font-black text-[#00f0ff] drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">AS</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-['JetBrains_Mono'] text-xs uppercase tracking-widest">
+<a class="text-[#00f0ff] relative after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-[#00f0ff]" href="#about">About</a>
+<a class="text-slate-400 hover:text-[#00f0ff] transition-colors duration-300" href="#skills">Skills</a>
+<a class="text-slate-400 hover:text-[#00f0ff] transition-colors duration-300" href="#projects">Work</a>
+<a class="text-slate-400 hover:text-[#00f0ff] transition-colors duration-300" href="#contact">Contact</a>
+</nav>
+<button class="bg-primary text-on-primary font-['JetBrains_Mono'] px-6 py-2 text-xs font-bold hover:bg-primary-container transition-all duration-300 active:scale-95 btn-pulse">
+            HIRE ME
+        </button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col items-center justify-center relative px-6 text-center pt-20">
+<div class="max-w-4xl mx-auto space-y-10 relative z-10">
+<div class="inline-block bg-surface-container-low px-4 py-1.5 border border-primary/20 backdrop-blur-md">
+<span class="font-['JetBrains_Mono'] text-primary text-xs tracking-[0.2em] font-bold uppercase">[ STATUS: ONLINE ]</span>
+</div>
+<h1 class="orbitron text-6xl md:text-9xl font-black tracking-tighter leading-none hover-glitch">
+<span class="block text-white mb-2 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">AKSHAY</span>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-tertiary to-secondary drop-shadow-[0_0_30px_rgba(0,240,255,0.3)]">SHEKHADA</span>
+</h1>
+<div class="h-10 font-['JetBrains_Mono'] text-2xl text-on-surface-variant flex items-center justify-center gap-1">
+<span id="typewriter"></span><span class="w-1.5 h-8 bg-primary animate-pulse inline-block align-middle"></span>
+</div>
+<p class="max-w-2xl mx-auto text-on-surface-variant/80 font-light text-xl leading-relaxed">
+            Full Stack Engineer specializing in <span class="text-primary font-semibold text-glow">Laravel Architecture</span> and <span class="text-secondary font-semibold text-glow-green">DevOps Infrastructure</span>. 
+            3 years of engineering high-performance commerce systems.
+        </p>
+<div class="flex flex-col md:flex-row gap-6 justify-center pt-10">
+<a class="group relative px-10 py-5 bg-primary text-on-primary orbitron font-bold overflow-hidden transition-all duration-300 btn-pulse" href="#projects">
+<span class="relative z-10">CORE_PROJECTS.LOG</span>
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-500"></div>
+</a>
+<a class="group px-10 py-5 border border-primary/30 hover:border-primary text-on-surface orbitron font-bold transition-all duration-300 glass-panel" href="#">
+                DATA_SHEET.PDF
+            </a>
+</div>
+</div>
+<div class="absolute bottom-10 animate-bounce cursor-pointer opacity-50">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="keyboard_double_arrow_down">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-40 px-6 max-w-7xl mx-auto" id="about">
+<div class="grid md:grid-cols-2 gap-24 items-center">
+<div class="relative flex justify-center reveal">
+<div class="relative w-80 h-80 md:w-[450px] md:h-[450px] group">
+<!-- Radar/Gear Decor -->
+<div class="absolute inset-0 border-t-2 border-b-2 border-primary/30 rounded-full animate-[spin_20s_linear_infinite]"></div>
+<div class="absolute inset-6 border-l-2 border-r-2 border-secondary/20 rounded-full animate-[spin_30s_linear_infinite_reverse]"></div>
+<div class="absolute inset-[-20px] border-t border-dashed border-tertiary/10 rounded-full animate-[spin_60s_linear_infinite]"></div>
+<div class="absolute inset-0 flex items-center justify-center p-12">
+<div class="w-full h-full bg-surface-container overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 relative group">
+<div class="corner-accent corner-tl"></div>
+<div class="corner-accent corner-br"></div>
+<img alt="Akshay Shekhada" class="w-full h-full object-cover border border-primary/20" data-alt="Professional portrait of a male developer in dark attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyEzOkLLAZEEmkQ-7S2E_HhINylVjTls0DlD_zuSg1jsRJ0KBhkRM75s5oUq-h0FlMwfpD_xTj6txXlT7ku3ZtMR4psQwwcJr8Yq8HxR0Fs3iT-_i_MYVMNlYfPF70N1Eg26wpdU7soupgvxF_xl9YK1Xg4MFpKQ4mnBEqawIpztHA_93XEIyCGJEBHRxrnpKfar9LaryAh2TCZ6yEWPkqh4RoykmZLm6f8D9Z7rZKMOcT_OjVdYSNSPSxS3tTnlk6x_nyAa3MJiY"/>
+<div class="scanline"></div>
+</div>
+</div>
+</div>
+<div class="absolute -bottom-6 -right-5 md:right-0 glass-panel p-8 border-l-4 border-primary">
+<div class="font-['JetBrains_Mono'] text-5xl font-black text-primary" data-counter="3">0</div>
+<div class="text-[10px] uppercase tracking-[0.3em] text-on-surface-variant font-bold">YEARS_EXP</div>
+</div>
+</div>
+<div class="space-y-8 reveal">
+<h2 class="orbitron text-5xl font-bold text-glow">BIOGRAPHY</h2>
+<p class="text-on-surface-variant leading-relaxed text-lg font-light">
+                Based in Gujarat, I am a Full Stack Engineer at <span class="text-primary font-medium">Artisans Commerce Cloud</span>. Since graduating with a BCA from Sahajanand College in 2021, I have focused on building resilient backend systems using Laravel and MySQL while exploring the horizons of Cloud Infrastructure.
+            </p>
+<div class="grid grid-cols-2 gap-10 pt-6">
+<div class="space-y-2">
+<div class="text-[10px] font-['JetBrains_Mono'] text-secondary uppercase tracking-[0.2em]">[ EDUCATION ]</div>
+<div class="font-bold text-lg">BCA Graduate, 2021</div>
+<div class="text-sm text-on-surface-variant">Sahajanand College Gondal</div>
+</div>
+<div class="space-y-2">
+<div class="text-[10px] font-['JetBrains_Mono'] text-secondary uppercase tracking-[0.2em]">[ FOCUS ]</div>
+<div class="font-bold text-lg">Cloud Architect</div>
+<div class="text-sm text-on-surface-variant">AWS Certified Developer</div>
+</div>
+</div>
+<div class="pt-8">
+<div class="font-['JetBrains_Mono'] text-[10px] text-on-surface-variant mb-6 uppercase tracking-[0.2em]">CORE_INTERESTS</div>
+<div class="flex flex-wrap gap-4">
+<span class="flex items-center gap-3 px-5 py-2.5 bg-surface-container-high border border-primary/20 text-xs font-bold tracking-widest hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="sports_esports">sports_esports</span> GAMING
+                    </span>
+<span class="flex items-center gap-3 px-5 py-2.5 bg-surface-container-high border border-primary/20 text-xs font-bold tracking-widest hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="flight">flight</span> TRAVELING
+                    </span>
+<span class="flex items-center gap-3 px-5 py-2.5 bg-surface-container-high border border-primary/20 text-xs font-bold tracking-widest hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="code">code</span> TECH
+                    </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-40 px-6 bg-surface-container-lowest/30 relative" id="skills">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-24 gap-10 reveal">
+<div>
+<h2 class="orbitron text-5xl font-bold mb-4 text-glow">MY ARSENAL</h2>
+<p class="text-primary font-['JetBrains_Mono'] text-sm tracking-widest uppercase">&gt; sudo apt-get install techstack</p>
+</div>
+<div class="flex items-center gap-8 text-xs font-['JetBrains_Mono'] text-on-surface-variant">
+<span class="flex items-center gap-3"><span class="w-3 h-3 bg-primary rounded-sm"></span> EXPERT</span>
+<span class="flex items-center gap-3"><span class="w-3 h-3 bg-tertiary rounded-sm"></span> UPGRADING</span>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-16">
+<!-- Core Expertise -->
+<div class="space-y-10 reveal" style="transition-delay: 100ms;">
+<div class="border-b border-outline-variant/30 pb-3 font-bold text-xs tracking-[0.3em] text-on-surface-variant uppercase">&gt; STACK_CORE</div>
+<div class="flex flex-wrap gap-4">
+<div class="group relative px-6 py-3 bg-surface-container border border-primary/20 hover:border-primary transition-all cursor-default overflow-hidden">
+<span class="font-['JetBrains_Mono'] text-xs font-bold uppercase relative z-10">Laravel</span>
+<div class="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+</div>
+<div class="group relative px-6 py-3 bg-surface-container border border-primary/20 hover:border-primary transition-all cursor-default overflow-hidden">
+<span class="font-['JetBrains_Mono'] text-xs font-bold uppercase relative z-10">MySQL</span>
+<div class="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+</div>
+<div class="group relative px-6 py-3 bg-surface-container border border-primary/20 hover:border-primary transition-all cursor-default overflow-hidden">
+<span class="font-['JetBrains_Mono'] text-xs font-bold uppercase relative z-10">PHP</span>
+<div class="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+</div>
+<div class="group relative px-6 py-3 bg-surface-container border border-primary/20 hover:border-primary transition-all cursor-default overflow-hidden">
+<span class="font-['JetBrains_Mono'] text-xs font-bold uppercase relative z-10">DevOps</span>
+<div class="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform"></div>
+</div>
+</div>
+</div>
+<!-- Progress Bars -->
+<div class="space-y-10 reveal" style="transition-delay: 200ms;">
+<div class="border-b border-outline-variant/30 pb-3 font-bold text-xs tracking-[0.3em] text-on-surface-variant uppercase">&gt; MODULE_UPGRADES</div>
+<div class="space-y-8">
+<div class="space-y-3">
+<div class="flex justify-between text-xs font-['JetBrains_Mono'] uppercase tracking-widest">
+<span>React Architecture</span>
+<span class="text-tertiary">75%</span>
+</div>
+<div class="h-1 bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary w-3/4 animate-pulse shadow-[0_0_10px_rgba(173,137,255,0.5)]"></div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs font-['JetBrains_Mono'] uppercase tracking-widest">
+<span>Docker Engines</span>
+<span class="text-tertiary">60%</span>
+</div>
+<div class="h-1 bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary w-[60%] animate-pulse shadow-[0_0_10px_rgba(173,137,255,0.5)]"></div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs font-['JetBrains_Mono'] uppercase tracking-widest">
+<span>Kubernetes</span>
+<span class="text-tertiary">40%</span>
+</div>
+<div class="h-1 bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary w-[40%] animate-pulse shadow-[0_0_10px_rgba(173,137,255,0.5)]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Tools -->
+<div class="space-y-10 reveal" style="transition-delay: 300ms;">
+<div class="border-b border-outline-variant/30 pb-3 font-bold text-xs tracking-[0.3em] text-on-surface-variant uppercase">&gt; UTILITIES</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-4 glass-panel hover:border-secondary transition-all group">
+<span class="material-symbols-outlined text-secondary text-[20px] group-hover:scale-110 transition-transform" data-icon="terminal">terminal</span>
+<span class="text-xs font-['JetBrains_Mono'] font-bold">LINUX</span>
+</div>
+<div class="flex items-center gap-3 p-4 glass-panel hover:border-secondary transition-all group">
+<span class="material-symbols-outlined text-secondary text-[20px] group-hover:scale-110 transition-transform" data-icon="api">api</span>
+<span class="text-xs font-['JetBrains_Mono'] font-bold">REST APIs</span>
+</div>
+<div class="flex items-center gap-3 p-4 glass-panel hover:border-secondary transition-all group">
+<span class="material-symbols-outlined text-secondary text-[20px] group-hover:scale-110 transition-transform" data-icon="cloud">cloud</span>
+<span class="text-xs font-['JetBrains_Mono'] font-bold">AWS</span>
+</div>
+<div class="flex items-center gap-3 p-4 glass-panel hover:border-secondary transition-all group">
+<span class="material-symbols-outlined text-secondary text-[20px] group-hover:scale-110 transition-transform" data-icon="hub">hub</span>
+<span class="text-xs font-['JetBrains_Mono'] font-bold">GITHUB</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="py-40 px-6">
+<div class="max-w-4xl mx-auto">
+<h2 class="orbitron text-5xl font-bold mb-32 text-center text-glow">JOURNEY_LOG</h2>
+<div class="relative pl-12 md:pl-0">
+<!-- Central Line (Fiber Optic Style) -->
+<div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-[2px] bg-outline-variant/30 -translate-x-1/2 overflow-hidden">
+<div class="fiber-signal"></div>
+<div class="w-full bg-primary h-0 transition-all duration-100 ease-linear" id="scroll-progress"></div>
+</div>
+<div class="md:hidden absolute left-0 top-0 bottom-0 w-[2px] bg-outline-variant/30 overflow-hidden">
+<div class="fiber-signal"></div>
+</div>
+<div class="space-y-32">
+<!-- Item 1 -->
+<div class="relative md:flex items-center justify-between w-full reveal">
+<div class="md:w-[45%] mb-10 md:mb-0">
+<div class="glass-panel p-10 border-l-4 border-primary group hover:bg-primary/5 transition-all relative">
+<div class="corner-accent corner-tl opacity-0 group-hover:opacity-100"></div>
+<div class="font-['JetBrains_Mono'] text-xs text-primary mb-3 font-bold">[ 2021 — PRESENT ]</div>
+<h3 class="orbitron text-2xl font-bold mb-3">Artisans Commerce Cloud</h3>
+<p class="text-on-surface-variant text-base font-light">Full Stack Developer. Architecting e-commerce solutions and optimizing enterprise workflows for global scale.</p>
+</div>
+</div>
+<div class="absolute left-[-48px] md:left-1/2 md:translate-x-[-50%] w-10 h-10 bg-background border-4 border-primary rounded-full z-10 flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.5)]">
+<div class="w-2 h-2 bg-primary animate-ping"></div>
+</div>
+<div class="md:w-[45%]"></div>
+</div>
+<!-- Item 2 -->
+<div class="relative md:flex items-center justify-between w-full reveal">
+<div class="md:w-[45%] order-2">
+<div class="glass-panel p-10 border-r-4 border-tertiary text-right group hover:bg-tertiary/5 transition-all relative">
+<div class="corner-accent corner-br opacity-0 group-hover:opacity-100"></div>
+<div class="font-['JetBrains_Mono'] text-xs text-tertiary mb-3 font-bold">[ 2021 ]</div>
+<h3 class="orbitron text-2xl font-bold mb-3">AWS Certified</h3>
+<p class="text-on-surface-variant text-base font-light">Validated expertise in cloud infrastructure, high-availability, and security deployment strategies.</p>
+</div>
+</div>
+<div class="absolute left-[-48px] md:left-1/2 md:translate-x-[-50%] w-10 h-10 bg-background border-4 border-tertiary rounded-full z-10 flex items-center justify-center shadow-[0_0_15px_rgba(173,137,255,0.5)]">
+<div class="w-2 h-2 bg-tertiary"></div>
+</div>
+<div class="md:w-[45%] order-1"></div>
+</div>
+<!-- Item 3 -->
+<div class="relative md:flex items-center justify-between w-full reveal">
+<div class="md:w-[45%] mb-10 md:mb-0">
+<div class="glass-panel p-10 border-l-4 border-secondary group hover:bg-secondary/5 transition-all relative">
+<div class="corner-accent corner-tl opacity-0 group-hover:opacity-100"></div>
+<div class="font-['JetBrains_Mono'] text-xs text-secondary mb-3 font-bold">[ 2018 — 2021 ]</div>
+<h3 class="orbitron text-2xl font-bold mb-3">Sahajanand College</h3>
+<p class="text-on-surface-variant text-base font-light">Bachelor of Computer Applications (BCA). Foundation in algorithms, software engineering, and database management.</p>
+</div>
+</div>
+<div class="absolute left-[-48px] md:left-1/2 md:translate-x-[-50%] w-10 h-10 bg-background border-4 border-secondary rounded-full z-10 flex items-center justify-center shadow-[0_0_15px_rgba(47,248,1,0.5)]">
+<div class="w-2 h-2 bg-secondary"></div>
+</div>
+<div class="md:w-[45%]"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="py-40 px-6" id="projects">
+<div class="max-w-7xl mx-auto">
+<h2 class="orbitron text-5xl font-bold mb-24 text-center text-glow">BUILT_ENTITIES</h2>
+<div class="grid md:grid-cols-3 gap-10">
+<!-- Project 1 -->
+<div class="group relative bg-surface-container overflow-hidden hover:translate-y-[-10px] transition-all duration-500 reveal">
+<div class="absolute top-0 left-0 w-full h-1 bg-primary group-hover:shadow-[0_0_20px_rgba(0,240,255,1)] transition-all"></div>
+<div class="h-56 overflow-hidden relative">
+<img alt="Retail ERP" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100" data-alt="Modern sleek ERP dashboard interface with cyan data visualizations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlnV0zzYVl2-y6PYlJxFqcBxJw8Rvoijrvvtk95zDsc9g3k_mUj99uEmMiwXFglJ5Ao968aXzx_9vwCACDmOYbLYoBXFB4JiKJ5Wc_GNQfcIwCIHylK9BrkZ_tv2MOnv70DtCeXxlhmHt7Ogqz6p-RGrJGGpodCIbIn1MdgiM4m7WpROlR1wAial0kcHz6Bb7k4KoIF3pLW9Z08Npv9EhPyRTy25C5YKVvB9TA6mBFYmuZTrg9-V-JZLhtiN6Z7hLB5_SAu7LGeI0"/>
+<div class="scanline"></div>
+</div>
+<div class="p-10 space-y-5 glass-panel border-t-0">
+<div class="font-['JetBrains_Mono'] text-[10px] text-primary/70 font-bold tracking-widest uppercase">CORE / LARAVEL</div>
+<h3 class="orbitron text-2xl font-bold text-white group-hover:text-primary transition-colors">ERP Retail System</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">A comprehensive retail solution for inventory management, sales tracking, and RESTful sync.</p>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="text-[9px] font-bold border border-primary/20 px-3 py-1 text-primary">LARAVEL</span>
+<span class="text-[9px] font-bold border border-primary/20 px-3 py-1 text-primary">MYSQL</span>
+<span class="text-[9px] font-bold border border-primary/20 px-3 py-1 text-primary">AWS</span>
+</div>
+<a class="inline-flex items-center pt-6 font-['JetBrains_Mono'] text-xs font-bold text-primary hover:gap-4 transition-all" href="#">
+                        VIEW_DATA_STREAM <span class="material-symbols-outlined text-[14px] ml-2" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative bg-surface-container overflow-hidden hover:translate-y-[-10px] transition-all duration-500 reveal" style="transition-delay: 150ms;">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary group-hover:shadow-[0_0_20px_rgba(47,248,1,1)] transition-all"></div>
+<div class="h-56 overflow-hidden relative">
+<img alt="Job Platform" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100" data-alt="Digital job board concept with lime green accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADAXrqpaIez0kCVxgSYmh1PhFE1rhnZcVuWKlfRLS1a4dI5mvdSYp4QuZ8mifNKtzzJBglzKBd1IPdU6_-ofWYdYsKbBc_17wjlLPnjAD1IryONc1gYLmVAssrfzBP6a2KRLusRGWoyMGILXUko-aFVoUfQA6DfvWgPmsjXqLg6ZpL5UUOvkFShyIazRYgN0jMdIKGkFwNAh9KQ47UXuMs1_1GAlnDqaaais2YQwyOo0Ed-auBHHKPIl26FqH54vOeXG28JxTt97E"/>
+<div class="scanline"></div>
+</div>
+<div class="p-10 space-y-5 glass-panel border-t-0">
+<div class="font-['JetBrains_Mono'] text-[10px] text-secondary/70 font-bold tracking-widest uppercase">PLATFORM / ARCH</div>
+<h3 class="orbitron text-2xl font-bold text-white group-hover:text-secondary transition-colors">OJBO Online Job Platform</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Enterprise-grade hiring portal with advanced candidate filtering and real-time messaging architecture.</p>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="text-[9px] font-bold border border-secondary/20 px-3 py-1 text-secondary">LARAVEL</span>
+<span class="text-[9px] font-bold border border-secondary/20 px-3 py-1 text-secondary">API</span>
+<span class="text-[9px] font-bold border border-secondary/20 px-3 py-1 text-secondary">GIT</span>
+</div>
+<a class="inline-flex items-center pt-6 font-['JetBrains_Mono'] text-xs font-bold text-secondary hover:gap-4 transition-all" href="#">
+                        VIEW_DATA_STREAM <span class="material-symbols-outlined text-[14px] ml-2" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="group relative bg-surface-container overflow-hidden hover:translate-y-[-10px] transition-all duration-500 reveal" style="transition-delay: 300ms;">
+<div class="absolute top-0 left-0 w-full h-1 bg-tertiary group-hover:shadow-[0_0_20px_rgba(173,137,255,1)] transition-all"></div>
+<div class="h-56 overflow-hidden relative">
+<img alt="Spa Management" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100" data-alt="Technical data visualization dashboard with purple violet glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWz09hdoRb_NxPMeHynYEIfMF2DBHbg9OVl047FjLCEycLK1USZCNjuAfWILqnnwKzuzg1TdWlE0lT7RzlFpZ0lHESLvwmscloR4tPOG8BwqEykC7NR-TS04Ve1pJiYsWlZrK5NdiCK6Ra1sgI5ttcoje14t-Iv8EGuerSclLYNGXoueYEtng2VqXXBvV3KsoCwNLi0iiW1BEKKYJG1DZA7_Xcaa3n2whjcgMlSa8MZcIFZLm9jH5NbiPU9QPv5AO-ljF1j8J2NBU"/>
+<div class="scanline"></div>
+</div>
+<div class="p-10 space-y-5 glass-panel border-t-0">
+<div class="font-['JetBrains_Mono'] text-[10px] text-tertiary/70 font-bold tracking-widest uppercase">SAAS / DASHBOARD</div>
+<h3 class="orbitron text-2xl font-bold text-white group-hover:text-tertiary transition-colors">Lazy Dashboard</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Spa management ecosystem combining Spring Boot microservices with a robust Laravel core.</p>
+<div class="flex flex-wrap gap-2 pt-4">
+<span class="text-[9px] font-bold border border-tertiary/20 px-3 py-1 text-tertiary">LARAVEL</span>
+<span class="text-[9px] font-bold border border-tertiary/20 px-3 py-1 text-tertiary">SPRING</span>
+<span class="text-[9px] font-bold border border-tertiary/20 px-3 py-1 text-tertiary">MYSQL</span>
+</div>
+<a class="inline-flex items-center pt-6 font-['JetBrains_Mono'] text-xs font-bold text-tertiary hover:gap-4 transition-all" href="#">
+                        VIEW_DATA_STREAM <span class="material-symbols-outlined text-[14px] ml-2" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Achievements Section -->
+<section class="py-40 px-6 bg-surface-container-low/20">
+<div class="max-w-7xl mx-auto">
+<h2 class="orbitron text-4xl font-bold mb-20 text-center text-glow">RECOGNITION</h2>
+<div class="grid md:grid-cols-3 gap-10">
+<div class="group bg-surface-container-high p-12 flex flex-col items-center text-center space-y-6 relative border border-outline-variant/20 hover:border-primary transition-all reveal">
+<div class="corner-accent corner-tl"></div>
+<div class="corner-accent corner-br"></div>
+<span class="material-symbols-outlined text-6xl text-primary group-hover:scale-110 transition-transform" data-icon="verified">verified</span>
+<h3 class="orbitron font-bold text-xl">AWS CERTIFIED</h3>
+<p class="text-xs text-on-surface-variant font-['JetBrains_Mono'] tracking-widest uppercase">Cloud Solutions Architect Associate</p>
+</div>
+<div class="group bg-surface-container-high p-12 flex flex-col items-center text-center space-y-6 relative border border-outline-variant/20 hover:border-secondary transition-all reveal" style="transition-delay: 100ms;">
+<div class="corner-accent corner-tl"></div>
+<div class="corner-accent corner-br"></div>
+<span class="material-symbols-outlined text-6xl text-secondary group-hover:scale-110 transition-transform" data-icon="school">school</span>
+<h3 class="orbitron font-bold text-xl">BCA GRADUATE</h3>
+<p class="text-xs text-on-surface-variant font-['JetBrains_Mono'] tracking-widest uppercase">Sahajanand College Gondal, 2021</p>
+</div>
+<div class="group bg-surface-container-high p-12 flex flex-col items-center text-center space-y-6 relative border border-outline-variant/20 hover:border-tertiary transition-all reveal" style="transition-delay: 200ms;">
+<div class="corner-accent corner-tl"></div>
+<div class="corner-accent corner-br"></div>
+<span class="material-symbols-outlined text-6xl text-tertiary group-hover:scale-110 transition-transform" data-icon="star">star</span>
+<h3 class="orbitron font-bold text-xl">3+ YEARS</h3>
+<p class="text-xs text-on-surface-variant font-['JetBrains_Mono'] tracking-widest uppercase">Professional Engineering Experience</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-40 px-6" id="contact">
+<div class="max-w-4xl mx-auto text-center reveal">
+<div class="flex items-center justify-center gap-4 mb-10">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+</span>
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase tracking-[0.4em] text-secondary font-bold">Currently Open to Opportunities</span>
+</div>
+<h2 class="orbitron text-6xl md:text-7xl font-bold mb-10 text-glow">INITIATE_CONTACT</h2>
+<p class="text-on-surface-variant/80 mb-20 text-xl font-light leading-relaxed">Whether for infrastructure consulting, project collaboration, or just tech talk, my terminal is always listening.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<a class="flex flex-col items-center p-10 glass-panel hover:border-primary transition-all group" href="#">
+<span class="material-symbols-outlined mb-5 text-primary text-4xl group-hover:scale-110 transition-transform" data-icon="mail">mail</span>
+<span class="font-['JetBrains_Mono'] text-xs font-bold tracking-[0.2em]">EMAIL.SYS</span>
+</a>
+<a class="flex flex-col items-center p-10 glass-panel hover:border-tertiary transition-all group" href="#">
+<span class="material-symbols-outlined mb-5 text-tertiary text-4xl group-hover:scale-110 transition-transform" data-icon="alternate_email">alternate_email</span>
+<span class="font-['JetBrains_Mono'] text-xs font-bold tracking-[0.2em]">LINKEDIN.COM</span>
+</a>
+<a class="flex flex-col items-center p-10 glass-panel hover:border-secondary transition-all group" href="#">
+<span class="material-symbols-outlined mb-5 text-secondary text-4xl group-hover:scale-110 transition-transform" data-icon="terminal">terminal</span>
+<span class="font-['JetBrains_Mono'] text-xs font-bold tracking-[0.2em]">GITHUB.IO</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Footer (Using Shared Component Footer) -->
+<footer class="w-full border-t-2 border-transparent bg-gradient-to-r from-[#00f0ff] via-[#7b2fff] to-[#39ff14] bg-[length:100%_2px] bg-no-repeat bg-top">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 gap-6 bg-[#0a0e14]">
+<div class="text-[#00f0ff] font-bold font-['Orbitron'] text-glow">AS.ENGINEER</div>
+<div class="font-['JetBrains_Mono'] text-xs uppercase tracking-widest text-slate-500">
+            © 2024 AKSHAY SHEKHADA | ENGINEERED FOR PRECISION
+        </div>
+<div class="flex gap-8 text-slate-500 font-['JetBrains_Mono'] text-xs">
+<a class="hover:text-[#39ff14] transition-colors duration-300" href="#">GITHUB</a>
+<a class="hover:text-[#39ff14] transition-colors duration-300" href="#">LINKEDIN</a>
+<a class="hover:text-[#39ff14] transition-colors duration-300" href="#">EMAIL</a>
+</div>
+</div>
+</footer>
+<script>
+    // Typewriter Effect
+    const words = ["Full Stack Developer", "Laravel Expert", "DevOps Enthusiast", "Backend Engineer"];
+    let i = 0;
+    let j = 0;
+    let currentWord = "";
+    let isDeleting = false;
+
+    function type() {
+        currentWord = words[i];
+        if (isDeleting) {
+            document.getElementById("typewriter").textContent = currentWord.substring(0, j - 1);
+            j--;
+            if (j === 0) {
+                isDeleting = false;
+                i = (i + 1) % words.length;
+            }
+        } else {
+            document.getElementById("typewriter").textContent = currentWord.substring(0, j + 1);
+            j++;
+            if (j === currentWord.length) {
+                isDeleting = true;
+                setTimeout(type, 3000); // Wait 3s at the end
+                return;
+            }
+        }
+        setTimeout(type, isDeleting ? 40 : 120);
+    }
+    type();
+
+    // Scroll Reveal Logic (Slide up and fade with scale)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                if (entry.target.dataset.counter) {
+                    animateCounter(entry.target);
+                }
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal, [data-counter]').forEach(el => observer.observe(el));
+
+    function animateCounter(el) {
+        const target = parseInt(el.dataset.counter);
+        let count = 0;
+        const update = () => {
+            if (count < target) {
+                count++;
+                el.textContent = count + "+";
+                setTimeout(update, 100);
+            }
+        };
+        update();
+    }
+
+    // Scroll Timeline Progress
+    window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        const scrollBar = document.getElementById("scroll-progress");
+        if(scrollBar) scrollBar.style.height = scrolled + "%";
+
+        // Nav Glass Transparency
+        const nav = document.getElementById('main-nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('bg-[#0f141a]/95');
+            nav.classList.add('shadow-[0_20px_40px_-10px_rgba(0,240,255,0.15)]');
+        } else {
+            nav.classList.remove('bg-[#0f141a]/95');
+            nav.classList.remove('shadow-[0_20px_40px_-10px_rgba(0,240,255,0.15)]');
+        }
+    });
+</script>
+</body></html>
